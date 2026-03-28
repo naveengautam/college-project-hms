@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Night out policy · HMS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div>
+        <h1 class="h3 mb-0">Night out policy</h1>
+        <div class="text-muted">{{ title }}</div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <form method="post">
+          {{ form.csrf_token }}
+          <div class="mb-3">
+            {{ form.nightouts_per_month.label(class="form-label") }}
+            {{ form.nightouts_per_month(class="form-control") }}
+            {% for e in form.nightouts_per_month.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            <div class="form-text">Students cannot submit a night out request once they reach this approved limit within a calendar month.</div>
+          </div>
+          {{ form.submit(class="btn btn-primary") }}
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

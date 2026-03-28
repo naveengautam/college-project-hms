@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Requests · HMS{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h1 class="h3 mb-0">Requests</h1>
+    <div class="text-muted">Track approvals for your outing and night out requests.</div>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('student.apply_outing') }}">Apply</a>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="table-responsive">
+    <table class="table mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Type</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th>Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in items %}
+          <tr>
+            <td class="fw-semibold text-capitalize">{{ o.request_type or 'outing' }}</td>
+            <td>{{ o.date }} {{ o.time.strftime("%H:%M") }}</td>
+            <td>
+              {% if o.to_date and o.to_time %}
+                {{ o.to_date }} {{ o.to_time.strftime("%H:%M") }}
+              {% else %}
+                -
+              {% endif %}
+            </td>
+            <td class="text-muted">{{ o.reason }}</td>
+            <td>
+              <span class="badge text-bg-{% if o.status == 'approved' %}success{% elif o.status == 'rejected' %}danger{% else %}warning{% endif %}">
+                {{ o.status }}
+              </span>
+            </td>
+            <td class="text-muted small">{{ o.updated_at.strftime("%Y-%m-%d %H:%M") }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-center text-muted py-4">No requests yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

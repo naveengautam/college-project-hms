@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard · HMS{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h1 class="h4 mb-2">Welcome, {{ current_user.name }}</h1>
+        <div class="text-muted mb-3">Keep your profile updated for faster approvals and allocations.</div>
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <div class="fw-semibold">Profile completion</div>
+          <div class="small text-muted">{{ completion }}%</div>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Profile completion" aria-valuenow="{{ completion }}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" style="width: {{ completion }}%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mt-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h5 mb-0">Room information</h2>
+        </div>
+        {% if allocation %}
+          <div class="row">
+            <div class="col-md-6">
+              <div class="text-muted small">Hostel</div>
+              <div class="fw-semibold">{{ allocation.room.hostel.name }}</div>
+            </div>
+            <div class="col-md-6">
+              <div class="text-muted small">Room number</div>
+              <div class="fw-semibold">{{ allocation.room.room_number }}</div>
+            </div>
+            <div class="col-md-6 mt-2">
+              <div class="text-muted small">Category</div>
+              <div class="fw-semibold">{{ allocation.room.category.name }}</div>
+            </div>
+            <div class="col-md-6 mt-2">
+              <div class="text-muted small">Allocated at</div>
+              <div class="fw-semibold">{{ allocation.allocated_at.strftime("%Y-%m-%d %H:%M") }}</div>
+            </div>
+          </div>
+        {% else %}
+          <div class="text-muted">No room allocation yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Recent outing requests</h2>
+        {% if recent_outings %}
+          <div class="list-group list-group-flush">
+            {% for o in recent_outings %}
+              <div class="list-group-item">
+                <div class="d-flex justify-content-between">
+                  <div class="fw-semibold">{{ o.date }} {{ o.time.strftime("%H:%M") }}</div>
+                  <span class="badge text-bg-{% if o.status == 'approved' %}success{% elif o.status == 'rejected' %}danger{% else %}warning{% endif %}">
+                    {{ o.status }}
+                  </span>
+                </div>
+                <div class="text-muted small">{{ o.reason }}</div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-muted">No outing requests yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

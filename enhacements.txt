@@ -1,0 +1,1 @@
+If you want, I can extend this next with search/filtering, roommates view, manager-scoped student lists by hostel, and more detailed dashboards/insights (occupancy by hostel/category, trends, etc.).

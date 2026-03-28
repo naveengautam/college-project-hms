@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Requests · HMS{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h1 class="h3 mb-0">Pending requests</h1>
+    <div class="text-muted">Approve or reject outing and night out requests.</div>
+  </div>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="table-responsive">
+    <table class="table mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Student</th>
+          <th>Type</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Reason</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in items %}
+          <tr>
+            <td class="fw-semibold">{{ o.student.name }} <span class="text-muted small">({{ o.student.email }})</span></td>
+            <td class="fw-semibold text-capitalize">{{ o.request_type or 'outing' }}</td>
+            <td>{{ o.date }} {{ o.time.strftime("%H:%M") }}</td>
+            <td>
+              {% if o.to_date and o.to_time %}
+                {{ o.to_date }} {{ o.to_time.strftime("%H:%M") }}
+              {% else %}
+                -
+              {% endif %}
+            </td>
+            <td class="text-muted">{{ o.reason }}</td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-primary" href="{{ url_for('manager.outings_decide', outing_id=o.id) }}">Decide</a>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-center text-muted py-4">No pending requests.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

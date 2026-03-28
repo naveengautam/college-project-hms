@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'new' %}New Room{% else %}Edit Room{% endif %} · HMS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div>
+        <h1 class="h3 mb-0">{% if mode == 'new' %}Create room{% else %}Edit room{% endif %}</h1>
+        <div class="text-muted">Hostel, category, and capacity settings.</div>
+      </div>
+      <a class="btn btn-outline-secondary" href="{{ url_for('manager.rooms') }}">Back</a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <form method="post">
+          {{ form.csrf_token }}
+          <div class="row g-3">
+            <div class="col-md-6">
+              {{ form.hostel_id.label(class="form-label") }}
+              {{ form.hostel_id(class="form-select") }}
+            </div>
+            <div class="col-md-6">
+              {{ form.category_id.label(class="form-label") }}
+              {{ form.category_id(class="form-select") }}
+            </div>
+            <div class="col-md-6">
+              {{ form.room_number.label(class="form-label") }}
+              {{ form.room_number(class="form-control") }}
+            </div>
+            <div class="col-md-3">
+              {{ form.floor_no.label(class="form-label") }}
+              {{ form.floor_no(class="form-control", placeholder="e.g. 1") }}
+            </div>
+            <div class="col-md-3">
+              {{ form.total_beds.label(class="form-label") }}
+              {{ form.total_beds(class="form-control") }}
+            </div>
+            <div class="col-md-3">
+              {{ form.status.label(class="form-label") }}
+              {{ form.status(class="form-select") }}
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 mt-4">
+            {{ form.submit(class="btn btn-primary") }}
+            <a class="btn btn-outline-secondary" href="{{ url_for('manager.rooms') }}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

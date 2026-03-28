@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'new' %}New Category{% else %}Edit Category{% endif %} · HMS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div>
+        <h1 class="h3 mb-0">{% if mode == 'new' %}Create category{% else %}Edit category{% endif %}</h1>
+        <div class="text-muted">Capacity is used to validate allocations.</div>
+      </div>
+      <a class="btn btn-outline-secondary" href="{{ url_for('admin.categories') }}">Back</a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <form method="post">
+          {{ form.csrf_token }}
+          <div class="row g-3">
+            <div class="col-md-6">
+              {{ form.name.label(class="form-label") }}
+              {{ form.name(class="form-control") }}
+              {% for e in form.name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+            <div class="col-md-3">
+              {{ form.capacity.label(class="form-label") }}
+              {{ form.capacity(class="form-control") }}
+            </div>
+            <div class="col-md-3">
+              {{ form.price.label(class="form-label") }}
+              {{ form.price(class="form-control", placeholder="e.g. 3500") }}
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 mt-4">
+            {{ form.submit(class="btn btn-primary") }}
+            <a class="btn btn-outline-secondary" href="{{ url_for('admin.categories') }}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

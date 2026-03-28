@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}My Profile · HMS{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h1 class="h3 mb-0">My Profile</h1>
+    <div class="text-muted">Keep your details up to date.</div>
+  </div>
+  <div class="text-end">
+    <div class="small text-muted">Completion</div>
+    <div class="fw-semibold">{{ completion }}%</div>
+  </div>
+</div>
+
+<div class="progress mb-3" role="progressbar" aria-label="Profile completion" aria-valuenow="{{ completion }}" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: {{ completion }}%"></div>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <form method="post" enctype="multipart/form-data">
+      {{ form.csrf_token }}
+      <div class="row g-3">
+        <div class="col-md-4">
+          {{ form.dob.label(class="form-label") }}
+          {{ form.dob(class="form-control") }}
+          {% for e in form.dob.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="col-md-4">
+          {{ form.blood_group.label(class="form-label") }}
+          {{ form.blood_group(class="form-control", placeholder="O+") }}
+        </div>
+        <div class="col-md-4">
+          {{ form.emergency_contact.label(class="form-label") }}
+          {{ form.emergency_contact(class="form-control", placeholder="Phone number") }}
+        </div>
+
+        <div class="col-md-6">
+          {{ form.course.label(class="form-label") }}
+          {{ form.course(class="form-control") }}
+        </div>
+        <div class="col-md-6">
+          {{ form.department.label(class="form-label") }}
+          {{ form.department(class="form-control") }}
+        </div>
+
+        <div class="col-md-6">
+          {{ form.permanent_address.label(class="form-label") }}
+          {{ form.permanent_address(class="form-control", rows="3") }}
+        </div>
+        <div class="col-md-6">
+          {{ form.current_address.label(class="form-label") }}
+          {{ form.current_address(class="form-control", rows="3") }}
+        </div>
+
+        <div class="col-md-12">
+          {{ form.guardian_details.label(class="form-label") }}
+          {{ form.guardian_details(class="form-control", rows="3", placeholder="Name, relationship, contact, etc.") }}
+        </div>
+
+        <div class="col-md-6">
+          {{ form.id_no.label(class="form-label") }}
+          {{ form.id_no(class="form-control") }}
+        </div>
+        <div class="col-md-6">
+          {{ form.id_proof.label(class="form-label") }}
+          {{ form.id_proof(class="form-control") }}
+          {% if profile.id_proof %}
+            <div class="form-text">Stored: <code>{{ profile.id_proof }}</code></div>
+          {% endif %}
+        </div>
+
+        <div class="col-md-6">
+          {{ form.photo.label(class="form-label") }}
+          {{ form.photo(class="form-control") }}
+          {% if profile.photo %}
+            <div class="form-text">Stored: <code>{{ profile.photo }}</code></div>
+          {% endif %}
+        </div>
+
+        <div class="col-md-6">
+          {{ form.health_problems.label(class="form-label") }}
+          {{ form.health_problems(class="form-control", rows="2") }}
+        </div>
+        <div class="col-md-6">
+          {{ form.allergies.label(class="form-label") }}
+          {{ form.allergies(class="form-control", rows="2") }}
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 mt-4">
+        {{ form.submit(class="btn btn-primary") }}
+        <a class="btn btn-outline-secondary" href="{{ url_for('student.dashboard') }}">Back</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

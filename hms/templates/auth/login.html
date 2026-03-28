@@ -1,0 +1,87 @@
+{% extends "auth/base_auth.html" %}
+{% block title %}Sign in · HMS{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  <section class="auth-left d-none d-lg-block">
+    <a class="auth-brand mb-4" href="{{ url_for('common.index') }}">
+      <span class="auth-brand__mark">H</span>
+      <span class="auth-brand__text">Hostel Management System</span>
+    </a>
+
+    <div class="auth-kicker mb-3">
+      <i class="bi bi-shield-lock-fill"></i>
+      Secure role-based access
+    </div>
+
+    <h1 class="h2 mb-2">Welcome back</h1>
+    <p class="text-muted mb-4">
+      Sign in to manage rooms, allocations, and outing workflows with a clean dashboard experience.
+    </p>
+
+    <div class="vstack gap-3">
+      <div class="auth-feature">
+        <i class="bi bi-check2-circle"></i>
+        <div>
+          <div class="fw-semibold">RBAC dashboards</div>
+          <div class="text-muted small">Admin, Hostel Manager, and Student views.</div>
+        </div>
+      </div>
+      <div class="auth-feature">
+        <i class="bi bi-check2-circle"></i>
+        <div>
+          <div class="fw-semibold">Outing approvals</div>
+          <div class="text-muted small">Track pending requests and enforce policies.</div>
+        </div>
+      </div>
+      <div class="auth-feature">
+        <i class="bi bi-check2-circle"></i>
+        <div>
+          <div class="fw-semibold">Profile & uploads</div>
+          <div class="text-muted small">Maintain student info securely.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="auth-right">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <a class="auth-brand" href="{{ url_for('common.index') }}">
+        <span class="auth-brand__mark">H</span>
+        <span class="auth-brand__text">HMS</span>
+      </a>
+      <span class="text-muted small">Sign in</span>
+    </div>
+
+    <h2 class="h4 mb-1">Sign in to your account</h2>
+    <p class="text-muted mb-4">Use your credentials to continue.</p>
+
+    <form method="post" class="vstack gap-3">
+      {{ form.csrf_token }}
+      <div>
+        {{ form.email.label(class="form-label") }}
+        <div class="input-group">
+          <span class="input-group-text bg-white"><i class="bi bi-envelope"></i></span>
+          {{ form.email(class="form-control", placeholder="name@example.com", autofocus=true) }}
+        </div>
+        {% for e in form.email.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      <div>
+        {{ form.password.label(class="form-label") }}
+        <div class="input-group">
+          <span class="input-group-text bg-white"><i class="bi bi-key"></i></span>
+          {{ form.password(class="form-control", placeholder="••••••••") }}
+        </div>
+        {% for e in form.password.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+
+      <div class="d-grid mt-2">
+        {{ form.submit(class="btn btn-success btn-lg") }}
+      </div>
+
+      <div class="small text-muted mt-2">
+        Demo users are created by <code>flask seed</code>.
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

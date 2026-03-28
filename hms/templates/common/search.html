@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Search · HMS{% endblock %}
+{% block page_title %}Search{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h1 class="h4 mb-1">Search</h1>
+    <div class="text-muted">Results for <span class="fw-semibold">{{ q or "…" }}</span></div>
+  </div>
+</div>
+
+{% if not q %}
+  <div class="card shadow-sm border-0">
+    <div class="card-body text-muted">Type something in the search bar to begin.</div>
+  </div>
+{% else %}
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h2 class="h6 mb-3">Hostels</h2>
+          {% if results.hostels %}
+            <div class="list-group list-group-flush">
+              {% for h in results.hostels %}
+                <div class="list-group-item">
+                  <div class="fw-semibold">{{ h.name }}</div>
+                  <div class="text-muted small">{{ h.location or '-' }}</div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="text-muted small">No hostels found.</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h2 class="h6 mb-3">Rooms</h2>
+          {% if results.rooms %}
+            <div class="list-group list-group-flush">
+              {% for r in results.rooms %}
+                <div class="list-group-item">
+                  <div class="fw-semibold">{{ r.hostel.name }} · {{ r.room_number }}</div>
+                  <div class="text-muted small">{{ r.category.name }} · Free beds: {{ r.available_beds }}</div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="text-muted small">No rooms found.</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h2 class="h6 mb-3">Students</h2>
+          {% if results.students %}
+            <div class="list-group list-group-flush">
+              {% for s in results.students %}
+                <div class="list-group-item">
+                  <div class="fw-semibold">{{ s.name }}</div>
+                  <div class="text-muted small">{{ s.email }}</div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="text-muted small">
+              {% if current_user.role in ['admin','manager'] %}
+                No students found.
+              {% else %}
+                Students search is not available for your role.
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'new' %}New Hostel{% else %}Edit Hostel{% endif %} · HMS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div>
+        <h1 class="h3 mb-0">{% if mode == 'new' %}Create hostel{% else %}Edit hostel{% endif %}</h1>
+        <div class="text-muted">Master data used throughout the system.</div>
+      </div>
+      <a class="btn btn-outline-secondary" href="{{ url_for('admin.hostels') }}">Back</a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <form method="post">
+          {{ form.csrf_token }}
+          <div class="row g-3">
+            <div class="col-md-6">
+              {{ form.name.label(class="form-label") }}
+              {{ form.name(class="form-control") }}
+              {% for e in form.name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              {{ form.location.label(class="form-label") }}
+              {{ form.location(class="form-control") }}
+            </div>
+            <div class="col-md-4">
+              {{ form.total_rooms.label(class="form-label") }}
+              {{ form.total_rooms(class="form-control") }}
+            </div>
+            <div class="col-12">
+              {{ form.description.label(class="form-label") }}
+              {{ form.description(class="form-control", rows="3") }}
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 mt-4">
+            {{ form.submit(class="btn btn-primary") }}
+            <a class="btn btn-outline-secondary" href="{{ url_for('admin.hostels') }}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

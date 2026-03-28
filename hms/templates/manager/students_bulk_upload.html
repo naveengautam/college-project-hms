@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Bulk Upload Students · HMS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div>
+        <h1 class="h3 mb-0">Bulk upload students</h1>
+        <div class="text-muted">Upload a CSV with student accounts.</div>
+      </div>
+      <a class="btn btn-outline-secondary" href="{{ url_for('manager.students') }}">Back</a>
+    </div>
+
+    <div class="alert alert-info">
+      CSV headers supported: <code>name,email,phone,password</code> (password optional).
+    </div>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+          {{ form.csrf_token }}
+          <div class="mb-3">
+            {{ form.csv_file.label(class="form-label") }}
+            {{ form.csv_file(class="form-control") }}
+            {% for e in form.csv_file.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+          </div>
+          {{ form.submit(class="btn btn-primary") }}
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

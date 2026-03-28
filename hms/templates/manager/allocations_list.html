@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Allocations · HMS{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h1 class="h3 mb-0">Room allocations</h1>
+    <div class="text-muted">Assign and deassign students to rooms.</div>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('manager.allocations_new') }}">New allocation</a>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="table-responsive">
+    <table class="table mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Student</th>
+          <th>Hostel</th>
+          <th>Room</th>
+          <th>Status</th>
+          <th>Allocated</th>
+          <th>Deallocated</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in items %}
+          <tr>
+            <td class="fw-semibold">{{ a.student.name }} <span class="text-muted small">({{ a.student.email }})</span></td>
+            <td>{{ a.room.hostel.name }}</td>
+            <td>{{ a.room.room_number }}</td>
+            <td>
+              <span class="badge text-bg-{% if a.status == 'active' %}success{% else %}secondary{% endif %}">{{ a.status }}</span>
+            </td>
+            <td class="text-muted small">{{ a.allocated_at.strftime("%Y-%m-%d %H:%M") }}</td>
+            <td class="text-muted small">{{ a.deallocated_at.strftime("%Y-%m-%d %H:%M") if a.deallocated_at else '-' }}</td>
+            <td class="text-end">
+              {% if a.status == 'active' %}
+                <form method="post" action="{{ url_for('manager.allocations_deassign', alloc_id=a.id) }}" class="d-inline" onsubmit="return confirm('Deassign this student?');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-sm btn-outline-danger" type="submit">Deassign</button>
+                </form>
+              {% else %}
+                <span class="text-muted small">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-center text-muted py-4">No allocations.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

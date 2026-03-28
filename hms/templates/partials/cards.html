@@ -1,0 +1,12 @@
+<div class="row g-3">
+  {% for k, v in cards.items() %}
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-muted small">{{ k }}</div>
+          <div class="display-6 fw-semibold">{{ v }}</div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>

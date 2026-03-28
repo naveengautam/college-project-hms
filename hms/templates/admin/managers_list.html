@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Managers · HMS{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h1 class="h3 mb-0">Hostel managers</h1>
+    <div class="text-muted">Create and manage manager accounts (soft delete supported).</div>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('admin.managers_new') }}">New manager</a>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="table-responsive">
+    <table class="table mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in items %}
+          <tr>
+            <td class="text-muted">{{ m.id }}</td>
+            <td class="fw-semibold">{{ m.name }}</td>
+            <td>{{ m.email }}</td>
+            <td class="text-muted">{{ m.phone or '-' }}</td>
+            <td>
+              {% if m.is_active %}
+                <span class="badge text-bg-success">active</span>
+              {% else %}
+                <span class="badge text-bg-secondary">inactive</span>
+              {% endif %}
+            </td>
+            <td class="text-muted small">{{ m.created_at.strftime("%Y-%m-%d") }}</td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.managers_edit', user_id=m.id) }}">Edit</a>
+              {% if m.is_active %}
+                <form method="post" action="{{ url_for('admin.managers_deactivate', user_id=m.id) }}" class="d-inline" onsubmit="return confirm('Deactivate this manager?');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-sm btn-outline-danger" type="submit">Deactivate</button>
+                </form>
+              {% else %}
+                <form method="post" action="{{ url_for('admin.managers_reactivate', user_id=m.id) }}" class="d-inline" onsubmit="return confirm('Reactivate this manager?');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-sm btn-outline-success" type="submit">Reactivate</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-center text-muted py-4">No managers.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

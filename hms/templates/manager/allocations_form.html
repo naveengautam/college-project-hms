@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}New Allocation · HMS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div>
+        <h1 class="h3 mb-0">Create allocation</h1>
+        <div class="text-muted">Assign a student to a room with available capacity.</div>
+      </div>
+      <a class="btn btn-outline-secondary" href="{{ url_for('manager.allocations') }}">Back</a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <form method="post">
+          {{ form.csrf_token }}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Student</label>
+              <select class="form-select" name="student_id" required>
+                {% for s in students %}
+                  <option value="{{ s.id }}" {% if form.student_id.data == s.id %}selected{% endif %}>
+                    {{ s.name }} ({{ s.email }}) [ID: {{ s.id }}]
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Room</label>
+              <select class="form-select" name="room_id" required>
+                {% for r in rooms %}
+                  <option value="{{ r.id }}" {% if form.room_id.data == r.id %}selected{% endif %}>
+                    {{ r.hostel.name }} · Room {{ r.room_number }} · Free beds: {{ r.available_beds }} [ID: {{ r.id }}]
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 mt-4">
+            <button class="btn btn-primary" type="submit">Assign</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('manager.allocations') }}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
